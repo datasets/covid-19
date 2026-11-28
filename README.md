@@ -110,7 +110,7 @@ The upstream dataset currently lists the following upstream data sources:
   - The UK Government: https://coronavirus.data.gov.uk/#category=nations&map=rate
   - Scottish Government: https://www.gov.scot/publications/coronavirus-covid-19-trends-in-daily-data/
 
-We will endeavour to provide more detail on how regularly and by which technical means the data is updated. Additional background is available in the [CSSE blog](https://systems.jhu.edu/research/public-health/ncov/), and in the [Lancet paper](<https://www.thelancet.com/journals/laninf/article/PIIS1473-3099(20)30120-1/fulltext>) ([DOI](<https://doi.org/10.1016/S1473-3099(20)30120-1>)), which includes this figure:
+We will endeavour to provide more detail on how regularly and by which technical means the data is updated. Additional background is available in the [CSSE blog](https://systems.jhu.edu/research/public-health/ncov/), and in the [Lancet paper](https://www.thelancet.com/journals/laninf/article/PIIS1473-3099%2820%2930120-1/fulltext) ([DOI](https://doi.org/10.1016/S1473-3099%2820%2930120-1)), which includes this figure:
 
 ![countries timeline](https://i.imgur.com/X32lUEU.png)
 
