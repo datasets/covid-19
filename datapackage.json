@@ -7,6 +7,7 @@
     }
   ],
   "name": "covid-19",
+  "upkeep": {"mode": "frozen", "snapshot": "2022-04-17"},
   "resources": [
     {
       "dialect": {
