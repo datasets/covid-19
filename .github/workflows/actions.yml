@@ -25,6 +25,7 @@ jobs:
       run: |
         python scripts/process_worldwide.py
         python scripts/process_us.py
+    - uses: datasets/datapressr/.github/actions/data-gate@main
     - name: Commit files
       run: |
         git config --local user.email "action@github.com"
