@@ -2,7 +2,7 @@
 
 # COVID-19 dataset
 
-Coronavirus disease 2019 (COVID-19) time series listing confirmed cases, reported deaths and reported recoveries. Data is disaggregated by country (and sometimes subregion). Coronavirus disease (COVID-19) is caused by the [Severe acute respiratory syndrome Coronavirus 2 (SARS-CoV-2)][sars2] and has had a worldwide effect. On March 11 2020, the World Health Organization (WHO) declared it a pandemic, pointing to the over 118,000 cases of the Coronavirus illness in over 110 countries and territories around the world at the time.
+Johns Hopkins University counted more than 6 million COVID-19 deaths and 500 million recorded cases worldwide by April 2022. Daily confirmed cases, deaths and recoveries by country, and for the US by county, from January 2020 to April 2022, from the Johns Hopkins University CSSE tracker; this copy is no longer updated. COVID-19 is caused by the [SARS-CoV-2 coronavirus][sars2]; the World Health Organization declared it a pandemic on 11 March 2020.
 
 [covid]: https://en.wikipedia.org/wiki/Coronavirus_disease_2019
 [sars2]: https://en.wikipedia.org/wiki/Severe_acute_respiratory_syndrome_coronavirus_2

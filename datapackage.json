@@ -1,4 +1,6 @@
 {
+  "collection": "coronavirus",
+  "description": "Johns Hopkins University counted more than 6 million COVID-19 deaths and 500 million recorded cases worldwide by April 2022. Daily confirmed cases, deaths and recoveries by country, and for the US by county, from January 2020 to April 2022, from the Johns Hopkins University CSSE tracker; this copy is no longer updated.",
   "licenses": [
     {
       "name": "ODC-PDDL",
@@ -7,7 +9,6 @@
     }
   ],
   "name": "covid-19",
-  "upkeep": {"mode": "frozen", "snapshot": "2022-04-17"},
   "resources": [
     {
       "dialect": {
@@ -19,8 +20,8 @@
       "mediatype": "text/csv",
       "name": "countries-aggregated",
       "path": "data/countries-aggregated.csv",
-      "sample": "data/countries-aggregated-sample.csv",
       "pathType": "local",
+      "sample": "data/countries-aggregated-sample.csv",
       "schema": {
         "fields": [
           {
@@ -207,8 +208,8 @@
       "mediatype": "text/csv",
       "name": "time-series-19-covid-combined",
       "path": "data/time-series-19-covid-combined.csv",
-      "sample": "data/time-series-19-covid-combined-sample.csv",
       "pathType": "local",
+      "sample": "data/time-series-19-covid-combined-sample.csv",
       "schema": {
         "fields": [
           {
@@ -257,8 +258,8 @@
       "mediatype": "text/csv",
       "name": "us_confirmed",
       "path": "data/us_confirmed.csv",
-      "sample": "data/us_confirmed-sample.csv",
       "pathType": "local",
+      "sample": "data/us_confirmed-sample.csv",
       "schema": {
         "fields": [
           {
@@ -302,8 +303,8 @@
       "mediatype": "text/csv",
       "name": "us_deaths",
       "path": "data/us_deaths.csv",
-      "sample": "data/us_deaths-sample.csv",
       "pathType": "local",
+      "sample": "data/us_deaths-sample.csv",
       "schema": {
         "fields": [
           {
@@ -347,8 +348,8 @@
       "mediatype": "text/csv",
       "name": "us_simplified",
       "path": "data/us_simplified.csv",
-      "sample": "data/us_simplified-sample.csv",
       "pathType": "local",
+      "sample": "data/us_simplified-sample.csv",
       "schema": {
         "fields": [
           {
@@ -461,72 +462,164 @@
       }
     }
   ],
-  "title": "Novel Coronavirus 2019",
+  "title": "COVID-19 Cases and Deaths",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2022-04-17"
+  },
   "views": [
     {
-      "resources": [
-        "worldwide-aggregate"
-      ],
+      "name": "world-deaths",
+      "resourceName": "worldwide-aggregate",
       "spec": {
-        "group": "Date",
-        "series": [
-          "Confirmed",
-          "Deaths"
+        "dateFields": [
+          "Date"
         ],
-        "type": "line"
+        "height": 380,
+        "marginLeft": 56,
+        "marks": [
+          {
+            "fill": "#111827",
+            "fillOpacity": 0.06,
+            "tip": false,
+            "type": "areaY",
+            "x": "Date",
+            "y": "Deaths",
+            "y1": 0
+          },
+          {
+            "stroke": "#111827",
+            "tip": true,
+            "type": "line",
+            "x": "Date",
+            "y": "Deaths"
+          },
+          {
+            "dx": -6,
+            "dy": -8,
+            "staticData": [
+              {
+                "Date": "2020-12-31",
+                "label": "1.9 million by end of 2020",
+                "v": 1879122
+              }
+            ],
+            "text": "label",
+            "textAnchor": "end",
+            "type": "text",
+            "x": "Date",
+            "y": "v"
+          },
+          {
+            "dx": -6,
+            "dy": -10,
+            "staticData": [
+              {
+                "Date": "2022-04-16",
+                "label": "6.2 million, April 2022",
+                "v": 6197159
+              }
+            ],
+            "text": "label",
+            "textAnchor": "end",
+            "type": "text",
+            "x": "Date",
+            "y": "v"
+          }
+        ],
+        "x": {
+          "label": null
+        },
+        "y": {
+          "domain": [
+            0,
+            7000000
+          ],
+          "grid": true,
+          "label": "Reported deaths, cumulative",
+          "tickFormat": "~s"
+        }
       },
-      "specType": "simple",
-      "title": "Total world to date"
+      "specType": "plot",
+      "title": "Johns Hopkins counted more than 6 million COVID-19 deaths by April 2022"
     },
     {
-      "resources": [
-        "key-countries-pivoted"
-      ],
+      "name": "world-cases",
+      "resourceName": "worldwide-aggregate",
       "spec": {
-        "group": "Date",
-        "series": [
-          "China",
-          "US",
-          "United_Kingdom",
-          "Italy",
-          "France",
-          "Germany",
-          "Spain",
-          "Iran"
+        "dateFields": [
+          "Date"
         ],
-        "type": "line"
-      },
-      "specType": "simple",
-      "title": "Number of confirmed cases in key countries"
-    },
-    {
-      "resources": [
-        "worldwide-mortality-rate"
-      ],
-      "spec": {
-        "group": "Date",
-        "series": [
-          "Mortality rate"
+        "height": 380,
+        "marginLeft": 56,
+        "marks": [
+          {
+            "staticData": [
+              {
+                "Date": "2021-12-31"
+              }
+            ],
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false,
+            "type": "ruleX",
+            "x": "Date"
+          },
+          {
+            "stroke": "#111827",
+            "tip": true,
+            "type": "line",
+            "x": "Date",
+            "y": "Confirmed"
+          },
+          {
+            "dx": -6,
+            "fontSize": 11,
+            "staticData": [
+              {
+                "Date": "2021-12-31",
+                "label": "290 million at end of 2021",
+                "v": 288702918
+              }
+            ],
+            "text": "label",
+            "textAnchor": "end",
+            "type": "text",
+            "x": "Date",
+            "y": "v"
+          },
+          {
+            "dx": -6,
+            "dy": -10,
+            "staticData": [
+              {
+                "Date": "2022-04-16",
+                "label": "500 million, April 2022",
+                "v": 504155459
+              }
+            ],
+            "text": "label",
+            "textAnchor": "end",
+            "type": "text",
+            "x": "Date",
+            "y": "v"
+          }
         ],
-        "type": "bar"
+        "x": {
+          "label": null
+        },
+        "y": {
+          "domain": [
+            0,
+            550000000
+          ],
+          "grid": true,
+          "label": "Recorded cases, cumulative",
+          "tickFormat": "~s"
+        }
       },
-      "specType": "simple",
-      "title": "Mortality rate in percentage"
-    },
-    {
-      "resources": [
-        "worldwide-aggregate"
-      ],
-      "spec": {
-        "group": "Date",
-        "series": [
-          "Increase rate"
-        ],
-        "type": "bar"
-      },
-      "specType": "simple",
-      "title": "Increase rate from previous day in confirmed cases worldwide"
+      "specType": "plot",
+      "title": "Omicron added more than 200 million recorded cases in early 2022"
     }
-  ],
-  "collection": "coronavirus"
+  ]
 }

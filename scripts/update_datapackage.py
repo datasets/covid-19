@@ -9,67 +9,96 @@ print("Updating metadata...")
 
 # Set correct metadata
 json_data["name"] = "covid-19"
-json_data["title"] = "Novel Coronavirus 2019"
-json_data["views"] = [
-    {
-        "title": "Total world to date",
-        "resources": ["worldwide-aggregate"],
-        "specType": "simple",
-        "spec": {
-            "group": "Date",
-            "series": ["Confirmed", "Deaths"],
-            "type": "line",
-        },
-    },
-    {
-        "title": "Number of confirmed cases in key countries",
-        "resources": ["key-countries-pivoted"],
-        "specType": "simple",
-        "spec": {
-            "group": "Date",
-            "series": [
-                "China",
-                "US",
-                "United_Kingdom",
-                "Italy",
-                "France",
-                "Germany",
-                "Spain",
-                "Iran",
-            ],
-            "type": "line",
-        },
-    },
-    {
-        "title": "Mortality rate in percentage",
-        "resources": [
-            {
-                "name": "worldwide-aggregate",
-                "transform": [
-                    {
-                        "type": "formula",
-                        "expressions": [
-                            "data['Deaths'] / data['Confirmed'] * 100 + '%'"
-                        ],
-                        "asFields": ["Mortality rate"],
-                    }
-                ],
-            }
-        ],
-        "specType": "simple",
-        "spec": {
-            "group": "Date",
-            "series": ["Mortality rate"],
-            "type": "bar",
-        },
-    },
-    {
-        "title": "Increase rate from previous day in confirmed cases worldwide",
-        "resources": ["worldwide-aggregate"],
-        "specType": "simple",
-        "spec": {"group": "Date", "series": ["Increase rate"], "type": "bar",},
-    },
-]
+json_data["title"] = 'COVID-19 Cases and Deaths'
+json_data["description"] = (
+    'Johns Hopkins University counted more than 6 million COVID-19 deaths and 500 million recorded cases '
+    'worldwide by April 2022. Daily confirmed cases, deaths and recoveries by country, and for the US by '
+    'county, from January 2020 to April 2022, from the Johns Hopkins University CSSE tracker; this copy '
+    'is no longer updated.'
+)
+json_data["views"] = [{'name': 'world-deaths',
+  'title': 'Johns Hopkins counted more than 6 million COVID-19 deaths by April 2022',
+  'resourceName': 'worldwide-aggregate',
+  'specType': 'plot',
+  'spec': {'dateFields': ['Date'],
+           'height': 380,
+           'marginLeft': 56,
+           'x': {'label': None},
+           'y': {'grid': True,
+                 'label': 'Reported deaths, cumulative',
+                 'tickFormat': '~s',
+                 'domain': [0, 7000000]},
+           'marks': [{'type': 'areaY',
+                      'x': 'Date',
+                      'y': 'Deaths',
+                      'y1': 0,
+                      'fill': '#111827',
+                      'fillOpacity': 0.06,
+                      'tip': False},
+                     {'type': 'line', 'x': 'Date', 'y': 'Deaths', 'stroke': '#111827', 'tip': True},
+                     {'type': 'text',
+                      'staticData': [{'Date': '2020-12-31',
+                                      'v': 1879122,
+                                      'label': '1.9 million by end of 2020'}],
+                      'x': 'Date',
+                      'y': 'v',
+                      'text': 'label',
+                      'textAnchor': 'end',
+                      'dx': -6,
+                      'dy': -8},
+                     {'type': 'text',
+                      'staticData': [{'Date': '2022-04-16',
+                                      'v': 6197159,
+                                      'label': '6.2 million, April 2022'}],
+                      'x': 'Date',
+                      'y': 'v',
+                      'text': 'label',
+                      'textAnchor': 'end',
+                      'dx': -6,
+                      'dy': -10}]}},
+ {'name': 'world-cases',
+  'title': 'Omicron added more than 200 million recorded cases in early 2022',
+  'resourceName': 'worldwide-aggregate',
+  'specType': 'plot',
+  'spec': {'dateFields': ['Date'],
+           'height': 380,
+           'marginLeft': 56,
+           'x': {'label': None},
+           'y': {'grid': True,
+                 'label': 'Recorded cases, cumulative',
+                 'tickFormat': '~s',
+                 'domain': [0, 550000000]},
+           'marks': [{'type': 'ruleX',
+                      'staticData': [{'Date': '2021-12-31'}],
+                      'x': 'Date',
+                      'stroke': '#8b929d',
+                      'strokeDasharray': '4,4',
+                      'tip': False},
+                     {'type': 'line',
+                      'x': 'Date',
+                      'y': 'Confirmed',
+                      'stroke': '#111827',
+                      'tip': True},
+                     {'type': 'text',
+                      'staticData': [{'Date': '2021-12-31',
+                                      'v': 288702918,
+                                      'label': '290 million at end of 2021'}],
+                      'x': 'Date',
+                      'y': 'v',
+                      'text': 'label',
+                      'fontSize': 11,
+                      'textAnchor': 'end',
+                      'dx': -6},
+                     {'type': 'text',
+                      'staticData': [{'Date': '2022-04-16',
+                                      'v': 504155459,
+                                      'label': '500 million, April 2022'}],
+                      'x': 'Date',
+                      'y': 'v',
+                      'text': 'label',
+                      'textAnchor': 'end',
+                      'dx': -6,
+                      'dy': -10}]}}]
 
 # Set the correct format for dates
 for resource in json_data["resources"]:
