@@ -12,8 +12,8 @@ json_data["name"] = "covid-19"
 json_data["title"] = 'COVID-19 Cases and Deaths'
 json_data["description"] = (
     'Johns Hopkins University counted more than 6 million COVID-19 deaths and 500 million recorded cases '
-    'worldwide by April 2022. Daily confirmed cases, deaths and recoveries by country, and for the US by '
-    'county, from January 2020 to April 2022, from the Johns Hopkins University CSSE tracker; this copy '
+    'worldwide by April 2022. Running totals for each day of confirmed cases and deaths by country, and for the US by '
+    'county, from January 2020 to April 2022, with recoveries until August 2021, from the Johns Hopkins University CSSE tracker; this copy '
     'is no longer updated.'
 )
 json_data["views"] = [{'name': 'world-deaths',

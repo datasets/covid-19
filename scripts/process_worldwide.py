@@ -1,3 +1,5 @@
+import csv
+
 import pandas as pd
 import numpy as np
 
@@ -18,6 +20,27 @@ def calculate_increase_rate(csv_file: str = "data/worldwide-aggregate.csv"):
             else:
                 write_file.write(f"{row},\n")
             previous_row = row
+
+
+def blank_unreported_recoveries(
+    csv_files=(
+        "data/countries-aggregated.csv",
+        "data/time-series-19-covid-combined.csv",
+        "data/worldwide-aggregate.csv",
+    ),
+    first_day: str = "2021-08-05",
+):
+    """Johns Hopkins stopped collecting recoveries in August 2021 and wrote 0 for every
+    place from 5 August. Those zeros mean "not recorded", so leave the cell empty."""
+    for csv_file in csv_files:
+        with open(csv_file, newline="", encoding="utf-8") as read_file:
+            rows = list(csv.reader(read_file))
+        column = rows[0].index("Recovered")
+        for row in rows[1:]:
+            if row[0] >= first_day and row[column] in ("0", "0.0"):
+                row[column] = ""
+        with open(csv_file, "w", newline="", encoding="utf-8") as write_file:
+            csv.writer(write_file, lineterminator="\n").writerows(rows)
 
 
 def adjust_date(s):
@@ -320,3 +343,4 @@ df = df[["Date", "Confirmed", "Recovered", "Deaths"]]
 df.to_csv("data/worldwide-aggregate.csv", index=False)
 
 calculate_increase_rate()
+blank_unreported_recoveries()

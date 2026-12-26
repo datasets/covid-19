@@ -2,7 +2,7 @@
 
 # COVID-19 dataset
 
-Johns Hopkins University counted more than 6 million COVID-19 deaths and 500 million recorded cases worldwide by April 2022. Daily confirmed cases, deaths and recoveries by country, and for the US by county, from January 2020 to April 2022, from the Johns Hopkins University CSSE tracker; this copy is no longer updated. COVID-19 is caused by the [SARS-CoV-2 coronavirus][sars2]; the World Health Organization declared it a pandemic on 11 March 2020.
+Johns Hopkins University counted more than 6 million COVID-19 deaths and 500 million recorded cases worldwide by April 2022. Running totals for each day of confirmed cases and deaths by country, and for the US by county, from January 2020 to April 2022, with recoveries until August 2021, from the Johns Hopkins University CSSE tracker; this copy is no longer updated. COVID-19 is caused by the [SARS-CoV-2 coronavirus][sars2]; the World Health Organization declared it a pandemic on 11 March 2020.
 
 [covid]: https://en.wikipedia.org/wiki/Coronavirus_disease_2019
 [sars2]: https://en.wikipedia.org/wiki/Severe_acute_respiratory_syndrome_coronavirus_2
@@ -12,6 +12,8 @@ This dataset includes time series data tracking the number of people affected by
 - confirmed tested cases of Coronavirus infection
 - the number of people who have reportedly died while sick with Coronavirus
 - the number of people who have reportedly recovered from it
+
+All counts are running totals up to each date, not new cases or deaths on that day. Johns Hopkins stopped collecting recoveries in August 2021 and put 0 for every country from 5 August; here those cells are empty. Earlier zeros can also mean "not reported": the United States, Sweden and Belgium, for example, show no recoveries on 4 August 2021 despite more than a million cases each.
 
 ## Data
 
@@ -140,4 +142,4 @@ This dataset is licensed under the Open Data Commons [Public Domain and Dedicati
 
 [pddl]: https://www.opendatacommons.org/licenses/pddl/1-0/
 
-The data comes from a variety public sources and was collated in the first instance via Johns Hopkins University on GitHub. We have used that data and processed it further. Given the public sources and factual nature we believe that there the data is public domain and are therefore releasing the results under the Public Domain Dedication and License. We are also, of course, explicitly licensing any contribution of ours under that license.
+The data comes from a variety public sources and was collated in the first instance via Johns Hopkins University on GitHub. We have used that data and processed it further. Given the public sources and factual nature we believe that there the data is public domain and are therefore releasing the results under the Public Domain Dedication and License. Johns Hopkins University released its data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which asks for credit to "COVID-19 Data Repository by the Center for Systems Science and Engineering (CSSE) at Johns Hopkins University". We are also, of course, explicitly licensing any contribution of ours under that license.
