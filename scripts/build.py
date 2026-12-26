@@ -3,8 +3,9 @@
 Standard library only. Usage: python3 scripts/build.py [folder with the five source CSVs]
 Without a folder the files are downloaded from the Johns Hopkins repository.
 
-The three US county files stop at 16 April 2022 because they are close to GitHub's 100 MB
-limit for one file. The later days are in data/us_simplified-2022-04-17-to-2023-03-09.csv.
+US counties are written one file a year, because the whole series is over GitHub's 100 MB
+limit for one file. us_simplified.csv, us_confirmed.csv and us_deaths.csv are the April 2022
+edition, kept unchanged so that old links work; this script does not write them.
 """
 import csv
 import io
@@ -15,7 +16,6 @@ import urllib.request
 BASE = "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series/"
 # Johns Hopkins stopped collecting recoveries and wrote 0 everywhere from this day
 RECOVERED_END = "2021-08-05"
-US_FROM = "2022-04-17"
 SAMPLE_BYTES = 2621440
 KEY = ["China", "US", "United Kingdom", "Italy", "France", "Germany", "Spain", "Iran"]
 
@@ -106,23 +106,11 @@ def us():
     key = ch.index("UID")
     deaths = {r[dh.index("UID")]: r[d0:] for r in dead}
     a, p, k = (ch.index(x) for x in ("Admin2", "Province_State", "Country_Region"))
-    start = dates.index(US_FROM)
-
-    def cells(first, last):
-        for r in conf:
-            d = deaths[r[key]]
-            for i in range(first, last):
-                yield dates[i], r[a], r[p], r[k], int(r[c0 + i]), int(d[i])
-
-    both = ["Date", "Admin2", "Province/State", "Confirmed", "Deaths", "Country/Region"]
-    one = ["Admin2", "Date", "Case", "Country/Region", "Province/State"]
-    later = f"data/us_simplified-{US_FROM}-to-{dates[-1]}.csv"
-    write(later, both, ([d, c, s, x, y, k] for d, c, s, k, x, y in cells(start, len(dates))))
-    write("data/us_simplified.csv", both, ([d, c, s, x, y, k] for d, c, s, k, x, y in cells(0, start)))
-    write("data/us_confirmed.csv", one, ([c, d, x, k, s] for d, c, s, k, x, y in cells(0, start)))
-    write("data/us_deaths.csv", one, ([c, d, y, k, s] for d, c, s, k, x, y in cells(0, start)))
-    for path in (later, "data/us_simplified.csv", "data/us_confirmed.csv", "data/us_deaths.csv"):
-        assert os.path.getsize(path) < 100 * 1024 * 1024, f"{path} is over GitHub's limit"
+    header = ["Date", "Admin2", "Province/State", "Confirmed", "Deaths", "Country/Region"]
+    for year in sorted({d[:4] for d in dates}):
+        days = [i for i, d in enumerate(dates) if d[:4] == year]
+        path = f"data/us-counties-{year}.csv"
+        write(path, header, ([dates[i], r[a], r[p], int(r[c0 + i]), int(deaths[r[key]][i]), r[k]] for r in conf for i in days))
         sample(path)
 
 

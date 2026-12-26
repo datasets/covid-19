@@ -269,6 +269,226 @@
       "encoding": "utf-8",
       "format": "csv",
       "mediatype": "text/csv",
+      "name": "us-counties-2020",
+      "path": "data/us-counties-2020.csv",
+      "pathType": "local",
+      "sample": "data/us-counties-2020-sample.csv",
+      "schema": {
+        "fields": [
+          {
+            "format": "%Y-%m-%d",
+            "name": "Date",
+            "type": "date",
+            "description": "Day."
+          },
+          {
+            "format": "default",
+            "name": "Admin2",
+            "type": "string",
+            "description": "County, or a similar area."
+          },
+          {
+            "format": "default",
+            "name": "Province/State",
+            "type": "string"
+          },
+          {
+            "format": "default",
+            "name": "Confirmed",
+            "type": "integer",
+            "description": "Confirmed cases so far."
+          },
+          {
+            "format": "default",
+            "name": "Deaths",
+            "type": "integer",
+            "description": "Deaths so far."
+          },
+          {
+            "format": "default",
+            "name": "Country/Region",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "description": "Cases and deaths by US county and day, 2020, from 22 January."
+    },
+    {
+      "dialect": {
+        "delimiter": ",",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "name": "us-counties-2021",
+      "path": "data/us-counties-2021.csv",
+      "pathType": "local",
+      "sample": "data/us-counties-2021-sample.csv",
+      "schema": {
+        "fields": [
+          {
+            "format": "%Y-%m-%d",
+            "name": "Date",
+            "type": "date",
+            "description": "Day."
+          },
+          {
+            "format": "default",
+            "name": "Admin2",
+            "type": "string",
+            "description": "County, or a similar area."
+          },
+          {
+            "format": "default",
+            "name": "Province/State",
+            "type": "string"
+          },
+          {
+            "format": "default",
+            "name": "Confirmed",
+            "type": "integer",
+            "description": "Confirmed cases so far."
+          },
+          {
+            "format": "default",
+            "name": "Deaths",
+            "type": "integer",
+            "description": "Deaths so far."
+          },
+          {
+            "format": "default",
+            "name": "Country/Region",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "description": "Cases and deaths by US county and day, 2021."
+    },
+    {
+      "dialect": {
+        "delimiter": ",",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "name": "us-counties-2022",
+      "path": "data/us-counties-2022.csv",
+      "pathType": "local",
+      "sample": "data/us-counties-2022-sample.csv",
+      "schema": {
+        "fields": [
+          {
+            "format": "%Y-%m-%d",
+            "name": "Date",
+            "type": "date",
+            "description": "Day."
+          },
+          {
+            "format": "default",
+            "name": "Admin2",
+            "type": "string",
+            "description": "County, or a similar area."
+          },
+          {
+            "format": "default",
+            "name": "Province/State",
+            "type": "string"
+          },
+          {
+            "format": "default",
+            "name": "Confirmed",
+            "type": "integer",
+            "description": "Confirmed cases so far."
+          },
+          {
+            "format": "default",
+            "name": "Deaths",
+            "type": "integer",
+            "description": "Deaths so far."
+          },
+          {
+            "format": "default",
+            "name": "Country/Region",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "description": "Cases and deaths by US county and day, 2022."
+    },
+    {
+      "dialect": {
+        "delimiter": ",",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "name": "us-counties-2023",
+      "path": "data/us-counties-2023.csv",
+      "pathType": "local",
+      "sample": "data/us-counties-2023-sample.csv",
+      "schema": {
+        "fields": [
+          {
+            "format": "%Y-%m-%d",
+            "name": "Date",
+            "type": "date",
+            "description": "Day."
+          },
+          {
+            "format": "default",
+            "name": "Admin2",
+            "type": "string",
+            "description": "County, or a similar area."
+          },
+          {
+            "format": "default",
+            "name": "Province/State",
+            "type": "string"
+          },
+          {
+            "format": "default",
+            "name": "Confirmed",
+            "type": "integer",
+            "description": "Confirmed cases so far."
+          },
+          {
+            "format": "default",
+            "name": "Deaths",
+            "type": "integer",
+            "description": "Deaths so far."
+          },
+          {
+            "format": "default",
+            "name": "Country/Region",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "description": "Cases and deaths by US county and day, 2023, to 9 March."
+    },
+    {
+      "dialect": {
+        "delimiter": ",",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "mediatype": "text/csv",
       "name": "us_confirmed",
       "path": "data/us_confirmed.csv",
       "pathType": "local",
@@ -308,7 +528,7 @@
           ""
         ]
       },
-      "description": "Confirmed cases by US county and day, to 16 April 2022."
+      "description": "Confirmed cases by US county and day, to 16 April 2022. An older edition, without later corrections, kept so that old links work; use the us-counties files instead."
     },
     {
       "dialect": {
@@ -357,7 +577,7 @@
           ""
         ]
       },
-      "description": "Deaths by US county and day, to 16 April 2022."
+      "description": "Deaths by US county and day, to 16 April 2022. An older edition, without later corrections, kept so that old links work; use the us-counties files instead."
     },
     {
       "dialect": {
@@ -412,62 +632,7 @@
           ""
         ]
       },
-      "description": "Cases and deaths by US county and day, to 16 April 2022."
-    },
-    {
-      "dialect": {
-        "delimiter": ",",
-        "quoteChar": "\""
-      },
-      "encoding": "utf-8",
-      "format": "csv",
-      "mediatype": "text/csv",
-      "name": "us_simplified-2022-04-17-to-2023-03-09",
-      "path": "data/us_simplified-2022-04-17-to-2023-03-09.csv",
-      "pathType": "local",
-      "sample": "data/us_simplified-2022-04-17-to-2023-03-09-sample.csv",
-      "schema": {
-        "fields": [
-          {
-            "format": "%Y-%m-%d",
-            "name": "Date",
-            "type": "date",
-            "description": "Day."
-          },
-          {
-            "format": "default",
-            "name": "Admin2",
-            "type": "string",
-            "description": "County, or a similar area."
-          },
-          {
-            "format": "default",
-            "name": "Province/State",
-            "type": "string"
-          },
-          {
-            "format": "default",
-            "name": "Confirmed",
-            "type": "integer",
-            "description": "Confirmed cases so far."
-          },
-          {
-            "format": "default",
-            "name": "Deaths",
-            "type": "integer",
-            "description": "Deaths so far."
-          },
-          {
-            "format": "default",
-            "name": "Country/Region",
-            "type": "string"
-          }
-        ],
-        "missingValues": [
-          ""
-        ]
-      },
-      "description": "Continues us_simplified: cases and deaths by US county and day, 17 April 2022 to 9 March 2023."
+      "description": "Cases and deaths by US county and day, to 16 April 2022. An older edition, without later corrections, kept so that old links work; use the us-counties files instead."
     },
     {
       "dialect": {

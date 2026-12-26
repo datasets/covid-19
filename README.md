@@ -25,8 +25,8 @@ Many infections were never tested or recorded, more so from 2022 as countries cu
 - `data/time-series-19-covid-combined.csv`: the same, with provinces and territories where Johns Hopkins has them.
 - `data/worldwide-aggregate.csv` and `data/worldwide-mortality-rate.csv`: world totals, and deaths as a share of recorded cases.
 - `data/key-countries-pivoted.csv`: cases for eight countries, one column each.
-- `data/us_simplified.csv`: cases and deaths by US county to 16 April 2022. `data/us_simplified-2022-04-17-to-2023-03-09.csv` carries on from there; it is a separate file because the first is at GitHub's size limit for one file (100 MB).
-- `data/us_confirmed.csv` and `data/us_deaths.csv`: the same county figures to 16 April 2022, one measure each.
+- `data/us-counties-2020.csv`, and the same for 2021, 2022 and 2023: cases and deaths by US county and day.
+- `data/us_simplified.csv`, `data/us_confirmed.csv` and `data/us_deaths.csv`: an older edition of the US county figures, to 16 April 2022, kept so that old links work. It lacks the later corrections, so don't join it to the yearly files.
 - `data/reference.csv`: codes, coordinates and population for each place.
 
 Things to know before you plot daily changes:
