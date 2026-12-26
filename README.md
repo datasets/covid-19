@@ -13,7 +13,7 @@ This dataset includes time series data tracking the number of people affected by
 - the number of people who have reportedly died while sick with Coronavirus
 - the number of people who have reportedly recovered from it
 
-All counts are running totals up to each date, not new cases or deaths on that day. Johns Hopkins stopped collecting recoveries in August 2021 and put 0 for every country from 5 August; here those cells are empty. Earlier zeros can also mean "not reported": the United States, Sweden and Belgium, for example, show no recoveries on 4 August 2021 despite more than a million cases each.
+All counts are running totals up to each date, not new cases or deaths on that day. Johns Hopkins stopped collecting recoveries in August 2021 and put 0 for every country from 5 August; here those cells are empty. Earlier zeros can also mean "not reported": the United States, Sweden and Belgium, for example, show no recoveries on 4 August 2021 despite more than a million cases each. Canada has recoveries only as a national figure, so its provinces are always empty.
 
 ## Data
 
@@ -25,11 +25,18 @@ Many infections were never tested or recorded, more so from 2022 as countries cu
 - `data/time-series-19-covid-combined.csv`: the same, with provinces and territories where Johns Hopkins has them.
 - `data/worldwide-aggregate.csv` and `data/worldwide-mortality-rate.csv`: world totals, and deaths as a share of recorded cases.
 - `data/key-countries-pivoted.csv`: cases for eight countries, one column each.
-- `data/us_simplified.csv`: cases and deaths by US county to 16 April 2022. `data/us_simplified-2022-04-17-to-2023-03-09.csv` carries on from there; it is a separate file because the first is at the size limit for one file.
+- `data/us_simplified.csv`: cases and deaths by US county to 16 April 2022. `data/us_simplified-2022-04-17-to-2023-03-09.csv` carries on from there; it is a separate file because the first is at GitHub's size limit for one file (100 MB).
 - `data/us_confirmed.csv` and `data/us_deaths.csv`: the same county figures to 16 April 2022, one measure each.
 - `data/reference.csv`: codes, coordinates and population for each place.
 
-Data is in CSV format. It is sourced from [this upstream repository](https://github.com/CSSEGISandData/COVID-19) maintained by the amazing team at [Johns Hopkins University Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) who have been doing a great public service from an early point by collating data from around the world.
+Things to know before you plot daily changes:
+
+- **China, January 2023:** China's deaths jump by 60,000 on 15 January 2023, from 18,000 to 78,000. The day before, its health commission reported about 60,000 deaths in hospitals from the five weeks since 8 December. The world total jumps too. They did not happen in one day. They sit under the province "Unknown".
+- **Weekly reports:** by early 2023 most countries reported about once a week or less, and some had stopped, so their totals stay flat for days or weeks and then step up. Use weekly or monthly changes rather than daily ones.
+- **Falls:** a running total can go down when a country corrects its count. That happens at least once for 117 of the 201 places in the country file. France, for example, removed about 350,000 cases on 20 May 2021.
+- **Not only countries:** the country file also lists two cruise ships (Diamond Princess and MS Zaandam) and the 2020 Summer and 2022 Winter Olympics. The US files have "Unassigned" and "Out of" rows for cases not tied to a county in that state.
+
+Data is in CSV format. It is sourced from [this upstream repository](https://github.com/CSSEGISandData/COVID-19) built by the team at [Johns Hopkins University Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE), which gathered the figures from health agencies around the world. The repository is now archived.
 
 We have cleaned and normalized that data, for example tidying dates and consolidating several files into normalized time series. We have also added some metadata such as column descriptions and [data packaged it][dp].
 
@@ -37,11 +44,11 @@ You can view the data, its structure as well as download it in alternative forma
 
 https://datahub.io/core/covid-19
 
-[dp]: https://frictionlessdata.io/data-package/
+[dp]: https://specs.frictionlessdata.io/data-package/
 
 ### Sources
 
-The upstream dataset currently lists the following upstream data sources:
+Johns Hopkins listed these sources. Many of the links no longer work:
 
 - Aggregated data sources:
 
@@ -142,4 +149,4 @@ This dataset is licensed under the Open Data Commons [Public Domain and Dedicati
 
 [pddl]: https://www.opendatacommons.org/licenses/pddl/1-0/
 
-The data comes from a variety public sources and was collated in the first instance via Johns Hopkins University on GitHub. We have used that data and processed it further. Given the public sources and factual nature we believe that there the data is public domain and are therefore releasing the results under the Public Domain Dedication and License. Johns Hopkins University released its data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which asks for credit to "COVID-19 Data Repository by the Center for Systems Science and Engineering (CSSE) at Johns Hopkins University". We are also, of course, explicitly licensing any contribution of ours under that license.
+The data comes from a variety of public sources and was collated in the first instance via Johns Hopkins University on GitHub. We have used that data and processed it further. Given the public sources and factual nature we believe that the data is public domain and are therefore releasing the results under the Public Domain Dedication and License. Johns Hopkins University released its data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which asks for credit to "COVID-19 Data Repository by the Center for Systems Science and Engineering (CSSE) at Johns Hopkins University". We are also, of course, explicitly licensing any contribution of ours under that license.
