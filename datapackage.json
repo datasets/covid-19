@@ -1,6 +1,6 @@
 {
   "collection": "coronavirus",
-  "description": "Johns Hopkins University counted more than 6 million COVID-19 deaths and 500 million recorded cases worldwide by April 2022. Running totals for each day of confirmed cases and deaths by country, and for the US by county, from January 2020 to April 2022, with recoveries until August 2021, from the Johns Hopkins University CSSE tracker; this copy is no longer updated.",
+  "description": "Johns Hopkins University counted 6.9 million COVID-19 deaths and 677 million recorded cases worldwide by 9 March 2023, the last day before it stopped collecting. Running totals for each day of confirmed cases and deaths by country, and for the US by county, from January 2020 to March 2023, with recoveries until August 2021.",
   "licenses": [
     {
       "name": "ODC-PDDL",
@@ -15,7 +15,7 @@
         "delimiter": ",",
         "quoteChar": "\""
       },
-      "encoding": "ISO-8859-1",
+      "encoding": "utf-8",
       "format": "csv",
       "mediatype": "text/csv",
       "name": "countries-aggregated",
@@ -27,7 +27,8 @@
           {
             "format": "%Y-%m-%d",
             "name": "Date",
-            "type": "date"
+            "type": "date",
+            "description": "Day."
           },
           {
             "format": "default",
@@ -37,30 +38,34 @@
           {
             "format": "default",
             "name": "Confirmed",
-            "type": "integer"
+            "type": "integer",
+            "description": "Confirmed cases so far."
           },
           {
             "format": "default",
             "name": "Recovered",
-            "type": "integer"
+            "type": "integer",
+            "description": "Recoveries so far; empty from 5 August 2021, when Johns Hopkins stopped counting them."
           },
           {
             "format": "default",
             "name": "Deaths",
-            "type": "integer"
+            "type": "integer",
+            "description": "Deaths so far."
           }
         ],
         "missingValues": [
           ""
         ]
-      }
+      },
+      "description": "Cases, recoveries and deaths by country and day, to 9 March 2023."
     },
     {
       "dialect": {
         "delimiter": ",",
         "quoteChar": "\""
       },
-      "encoding": "ISO-8859-1",
+      "encoding": "utf-8",
       "format": "csv",
       "mediatype": "text/csv",
       "name": "reference",
@@ -132,14 +137,15 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "description": "Codes, coordinates and population for each place."
     },
     {
       "dialect": {
         "delimiter": ",",
         "quoteChar": "\""
       },
-      "encoding": "ISO-8859-1",
+      "encoding": "utf-8",
       "format": "csv",
       "mediatype": "text/csv",
       "name": "key-countries-pivoted",
@@ -150,7 +156,8 @@
           {
             "format": "%Y-%m-%d",
             "name": "Date",
-            "type": "date"
+            "type": "date",
+            "description": "Day."
           },
           {
             "format": "default",
@@ -196,14 +203,15 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "description": "Confirmed cases for eight countries, one column each, to 9 March 2023."
     },
     {
       "dialect": {
         "delimiter": ",",
         "quoteChar": "\""
       },
-      "encoding": "ISO-8859-1",
+      "encoding": "utf-8",
       "format": "csv",
       "mediatype": "text/csv",
       "name": "time-series-19-covid-combined",
@@ -215,7 +223,8 @@
           {
             "format": "%Y-%m-%d",
             "name": "Date",
-            "type": "date"
+            "type": "date",
+            "description": "Day."
           },
           {
             "format": "default",
@@ -230,30 +239,34 @@
           {
             "format": "default",
             "name": "Confirmed",
-            "type": "integer"
+            "type": "integer",
+            "description": "Confirmed cases so far."
           },
           {
             "format": "default",
             "name": "Recovered",
-            "type": "integer"
+            "type": "integer",
+            "description": "Recoveries so far; empty from 5 August 2021, when Johns Hopkins stopped counting them."
           },
           {
             "format": "default",
             "name": "Deaths",
-            "type": "integer"
+            "type": "integer",
+            "description": "Deaths so far."
           }
         ],
         "missingValues": [
           ""
         ]
-      }
+      },
+      "description": "The same by country and, where Johns Hopkins has them, province or territory, to 9 March 2023."
     },
     {
       "dialect": {
         "delimiter": ",",
         "quoteChar": "\""
       },
-      "encoding": "ISO-8859-9",
+      "encoding": "utf-8",
       "format": "csv",
       "mediatype": "text/csv",
       "name": "us_confirmed",
@@ -265,17 +278,20 @@
           {
             "format": "default",
             "name": "Admin2",
-            "type": "string"
+            "type": "string",
+            "description": "County, or a similar area."
           },
           {
             "format": "%Y-%m-%d",
             "name": "Date",
-            "type": "date"
+            "type": "date",
+            "description": "Day."
           },
           {
             "format": "default",
             "name": "Case",
-            "type": "integer"
+            "type": "integer",
+            "description": "Confirmed cases so far."
           },
           {
             "format": "default",
@@ -291,14 +307,15 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "description": "Confirmed cases by US county and day, to 16 April 2022."
     },
     {
       "dialect": {
         "delimiter": ",",
         "quoteChar": "\""
       },
-      "encoding": "ISO-8859-9",
+      "encoding": "utf-8",
       "format": "csv",
       "mediatype": "text/csv",
       "name": "us_deaths",
@@ -310,17 +327,20 @@
           {
             "format": "default",
             "name": "Admin2",
-            "type": "string"
+            "type": "string",
+            "description": "County, or a similar area."
           },
           {
             "format": "%Y-%m-%d",
             "name": "Date",
-            "type": "date"
+            "type": "date",
+            "description": "Day."
           },
           {
             "format": "default",
             "name": "Case",
-            "type": "integer"
+            "type": "integer",
+            "description": "Deaths so far."
           },
           {
             "format": "default",
@@ -336,14 +356,15 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "description": "Deaths by US county and day, to 16 April 2022."
     },
     {
       "dialect": {
         "delimiter": ",",
         "quoteChar": "\""
       },
-      "encoding": "ISO-8859-9",
+      "encoding": "utf-8",
       "format": "csv",
       "mediatype": "text/csv",
       "name": "us_simplified",
@@ -355,12 +376,14 @@
           {
             "format": "%Y-%m-%d",
             "name": "Date",
-            "type": "date"
+            "type": "date",
+            "description": "Day."
           },
           {
             "format": "default",
             "name": "Admin2",
-            "type": "string"
+            "type": "string",
+            "description": "County, or a similar area."
           },
           {
             "format": "default",
@@ -370,12 +393,14 @@
           {
             "format": "default",
             "name": "Confirmed",
-            "type": "integer"
+            "type": "integer",
+            "description": "Confirmed cases so far."
           },
           {
             "format": "default",
             "name": "Deaths",
-            "type": "integer"
+            "type": "integer",
+            "description": "Deaths so far."
           },
           {
             "format": "default",
@@ -386,14 +411,70 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "description": "Cases and deaths by US county and day, to 16 April 2022."
     },
     {
       "dialect": {
         "delimiter": ",",
         "quoteChar": "\""
       },
-      "encoding": "ISO-8859-2",
+      "encoding": "utf-8",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "name": "us_simplified-2022-04-17-to-2023-03-09",
+      "path": "data/us_simplified-2022-04-17-to-2023-03-09.csv",
+      "pathType": "local",
+      "sample": "data/us_simplified-2022-04-17-to-2023-03-09-sample.csv",
+      "schema": {
+        "fields": [
+          {
+            "format": "%Y-%m-%d",
+            "name": "Date",
+            "type": "date",
+            "description": "Day."
+          },
+          {
+            "format": "default",
+            "name": "Admin2",
+            "type": "string",
+            "description": "County, or a similar area."
+          },
+          {
+            "format": "default",
+            "name": "Province/State",
+            "type": "string"
+          },
+          {
+            "format": "default",
+            "name": "Confirmed",
+            "type": "integer",
+            "description": "Confirmed cases so far."
+          },
+          {
+            "format": "default",
+            "name": "Deaths",
+            "type": "integer",
+            "description": "Deaths so far."
+          },
+          {
+            "format": "default",
+            "name": "Country/Region",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "description": "Continues us_simplified: cases and deaths by US county and day, 17 April 2022 to 9 March 2023."
+    },
+    {
+      "dialect": {
+        "delimiter": ",",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
       "format": "csv",
       "mediatype": "text/csv",
       "name": "worldwide-aggregate",
@@ -404,33 +485,39 @@
           {
             "format": "%Y-%m-%d",
             "name": "Date",
-            "type": "date"
+            "type": "date",
+            "description": "Day."
           },
           {
             "format": "default",
             "name": "Confirmed",
-            "type": "integer"
+            "type": "integer",
+            "description": "Confirmed cases so far."
           },
           {
             "format": "default",
             "name": "Recovered",
-            "type": "integer"
+            "type": "integer",
+            "description": "Recoveries so far; empty from 5 August 2021, when Johns Hopkins stopped counting them."
           },
           {
             "format": "default",
             "name": "Deaths",
-            "type": "integer"
+            "type": "integer",
+            "description": "Deaths so far."
           },
           {
             "format": "default",
             "name": "Increase rate",
-            "type": "number"
+            "type": "number",
+            "description": "Rise in confirmed cases since the day before, percent."
           }
         ],
         "missingValues": [
           ""
         ]
-      }
+      },
+      "description": "World totals by day, to 9 March 2023."
     },
     {
       "dialect": {
@@ -448,18 +535,21 @@
           {
             "format": "%Y-%m-%d",
             "name": "Date",
-            "type": "date"
+            "type": "date",
+            "description": "Day."
           },
           {
             "format": "default",
             "name": "Mortality rate",
-            "type": "number"
+            "type": "number",
+            "description": "Deaths so far as a percentage of confirmed cases so far. Not the risk of dying if infected, because many infections were never recorded."
           }
         ],
         "missingValues": [
           ""
         ]
-      }
+      },
+      "description": "Deaths as a share of confirmed cases, world, by day, to 9 March 2023."
     }
   ],
   "sources": [
@@ -471,7 +561,7 @@
   "title": "COVID-19 Cases and Deaths",
   "upkeep": {
     "mode": "frozen",
-    "snapshot": "2022-04-17"
+    "snapshot": "2023-03-10"
   },
   "views": [
     {
@@ -507,7 +597,7 @@
               {
                 "Date": "2020-12-31",
                 "label": "1.9 million by end of 2020",
-                "v": 1879122
+                "v": 1901777
               }
             ],
             "text": "label",
@@ -521,9 +611,9 @@
             "dy": -10,
             "staticData": [
               {
-                "Date": "2022-04-16",
-                "label": "6.2 million, April 2022",
-                "v": 6197159
+                "Date": "2023-03-09",
+                "label": "6.9 million, March 2023",
+                "v": 6881802
               }
             ],
             "text": "label",
@@ -539,7 +629,7 @@
         "y": {
           "domain": [
             0,
-            7000000
+            7500000
           ],
           "grid": true,
           "label": "Reported deaths, cumulative",
@@ -547,7 +637,7 @@
         }
       },
       "specType": "plot",
-      "title": "Johns Hopkins counted more than 6 million COVID-19 deaths by April 2022"
+      "title": "Johns Hopkins counted 6.9 million COVID-19 deaths by March 2023"
     },
     {
       "name": "world-cases",
@@ -585,7 +675,7 @@
               {
                 "Date": "2021-12-31",
                 "label": "290 million at end of 2021",
-                "v": 288702918
+                "v": 288728291
               }
             ],
             "text": "label",
@@ -599,9 +689,9 @@
             "dy": -10,
             "staticData": [
               {
-                "Date": "2022-04-16",
-                "label": "500 million, April 2022",
-                "v": 504155459
+                "Date": "2023-03-09",
+                "label": "677 million, March 2023",
+                "v": 676570149
               }
             ],
             "text": "label",
@@ -617,7 +707,7 @@
         "y": {
           "domain": [
             0,
-            550000000
+            750000000
           ],
           "grid": true,
           "label": "Recorded cases, cumulative",

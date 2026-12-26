@@ -2,7 +2,7 @@
 
 # COVID-19 dataset
 
-Johns Hopkins University counted more than 6 million COVID-19 deaths and 500 million recorded cases worldwide by April 2022. Running totals for each day of confirmed cases and deaths by country, and for the US by county, from January 2020 to April 2022, with recoveries until August 2021, from the Johns Hopkins University CSSE tracker; this copy is no longer updated. COVID-19 is caused by the [SARS-CoV-2 coronavirus][sars2]; the World Health Organization declared it a pandemic on 11 March 2020.
+Johns Hopkins University counted 6.9 million COVID-19 deaths and 677 million recorded cases worldwide by 9 March 2023, the last day before it stopped collecting. Running totals for each day of confirmed cases and deaths by country, and for the US by county, from January 2020 to March 2023, with recoveries until August 2021. COVID-19 is caused by the [SARS-CoV-2 coronavirus][sars2]; the World Health Organization declared it a pandemic on 11 March 2020.
 
 [covid]: https://en.wikipedia.org/wiki/Coronavirus_disease_2019
 [sars2]: https://en.wikipedia.org/wiki/Severe_acute_respiratory_syndrome_coronavirus_2
@@ -17,7 +17,19 @@ All counts are running totals up to each date, not new cases or deaths on that d
 
 ## Data
 
-This is a frozen snapshot: the data ends in April 2022 and is no longer updated, because the upstream repository was archived by Johns Hopkins University in 2023. Data is in CSV format. It is sourced from [this upstream repository](https://github.com/CSSEGISandData/COVID-19) maintained by the amazing team at [Johns Hopkins University Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) who have been doing a great public service from an early point by collating data from around the world.
+The data runs from 22 January 2020 to 9 March 2023 and is complete: Johns Hopkins stopped collecting on 10 March 2023, so there is nothing more to add. (Until 26 December 2026 this copy stopped in April 2022.) Johns Hopkins corrected some earlier figures after April 2022, for 24 countries and about a fifth of US counties, and those corrections are in.
+
+Many infections were never tested or recorded, more so from 2022 as countries cut back testing, so the case counts are well below the true number.
+
+- `data/countries-aggregated.csv`: cases, recoveries and deaths by country and day.
+- `data/time-series-19-covid-combined.csv`: the same, with provinces and territories where Johns Hopkins has them.
+- `data/worldwide-aggregate.csv` and `data/worldwide-mortality-rate.csv`: world totals, and deaths as a share of recorded cases.
+- `data/key-countries-pivoted.csv`: cases for eight countries, one column each.
+- `data/us_simplified.csv`: cases and deaths by US county to 16 April 2022. `data/us_simplified-2022-04-17-to-2023-03-09.csv` carries on from there; it is a separate file because the first is at the size limit for one file.
+- `data/us_confirmed.csv` and `data/us_deaths.csv`: the same county figures to 16 April 2022, one measure each.
+- `data/reference.csv`: codes, coordinates and population for each place.
+
+Data is in CSV format. It is sourced from [this upstream repository](https://github.com/CSSEGISandData/COVID-19) maintained by the amazing team at [Johns Hopkins University Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE) who have been doing a great public service from an early point by collating data from around the world.
 
 We have cleaned and normalized that data, for example tidying dates and consolidating several files into normalized time series. We have also added some metadata such as column descriptions and [data packaged it][dp].
 
@@ -112,29 +124,17 @@ The upstream dataset currently lists the following upstream data sources:
   - The UK Government: https://coronavirus.data.gov.uk/#category=nations&map=rate
   - Scottish Government: https://www.gov.scot/publications/coronavirus-covid-19-trends-in-daily-data/
 
-We will endeavour to provide more detail on how regularly and by which technical means the data is updated. Additional background is available in the [CSSE blog](https://systems.jhu.edu/research/public-health/ncov/), and in the [Lancet paper](https://www.thelancet.com/journals/laninf/article/PIIS1473-3099%2820%2930120-1/fulltext) ([DOI](https://doi.org/10.1016/S1473-3099%2820%2930120-1)), which includes this figure:
+Additional background is available in the [CSSE blog](https://systems.jhu.edu/research/public-health/ncov/), and in the [Lancet paper](https://www.thelancet.com/journals/laninf/article/PIIS1473-3099%2820%2930120-1/fulltext) ([DOI](https://doi.org/10.1016/S1473-3099%2820%2930120-1)), which includes this figure:
 
 ![countries timeline](https://i.imgur.com/X32lUEU.png)
 
 ## Preparation
 
-This repository uses [Pandas](https://pandas.pydata.org) to process and normalize the data.
-
-You first need to install the dependencies:
+`scripts/build.py` downloads the final Johns Hopkins files and writes everything in `data/` except `reference.csv`, which is a copy of the Johns Hopkins lookup table. It needs only Python 3:
 
 ```bash
-pip install -r scripts/requirements.txt
+python3 scripts/build.py
 ```
-
-Then run the following scripts:
-
-```bash
-python scripts/process_worldwide.py
-python scripts/process_us.py
-```
-
-[![Python 3.8](https://img.shields.io/badge/python-3.8-blue.svg)](https://www.python.org/downloads/release/python-380/)
-![.github/workflows/actions.yml](https://github.com/datasets/covid-19/workflows/.github/workflows/actions.yml/badge.svg?branch=master)
 
 ## License
 
