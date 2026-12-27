@@ -39,7 +39,7 @@
             "format": "default",
             "name": "Confirmed",
             "type": "integer",
-            "description": "Confirmed cases so far."
+            "description": "Cases so far: confirmed, plus probable where reported."
           },
           {
             "format": "default",
@@ -204,7 +204,7 @@
           ""
         ]
       },
-      "description": "Confirmed cases for eight countries, one column each, to 9 March 2023."
+      "description": "Cases for eight countries, one column each, to 9 March 2023. China includes Hong Kong and Macao; France and the United Kingdom include their overseas territories."
     },
     {
       "dialect": {
@@ -240,7 +240,7 @@
             "format": "default",
             "name": "Confirmed",
             "type": "integer",
-            "description": "Confirmed cases so far."
+            "description": "Cases so far: confirmed, plus probable where reported."
           },
           {
             "format": "default",
@@ -296,7 +296,7 @@
             "format": "default",
             "name": "Confirmed",
             "type": "integer",
-            "description": "Confirmed cases so far."
+            "description": "Cases so far: confirmed, plus probable where reported."
           },
           {
             "format": "default",
@@ -351,7 +351,7 @@
             "format": "default",
             "name": "Confirmed",
             "type": "integer",
-            "description": "Confirmed cases so far."
+            "description": "Cases so far: confirmed, plus probable where reported."
           },
           {
             "format": "default",
@@ -406,7 +406,7 @@
             "format": "default",
             "name": "Confirmed",
             "type": "integer",
-            "description": "Confirmed cases so far."
+            "description": "Cases so far: confirmed, plus probable where reported."
           },
           {
             "format": "default",
@@ -461,7 +461,7 @@
             "format": "default",
             "name": "Confirmed",
             "type": "integer",
-            "description": "Confirmed cases so far."
+            "description": "Cases so far: confirmed, plus probable where reported."
           },
           {
             "format": "default",
@@ -511,7 +511,7 @@
             "format": "default",
             "name": "Case",
             "type": "integer",
-            "description": "Confirmed cases so far."
+            "description": "Cases so far: confirmed, plus probable where reported."
           },
           {
             "format": "default",
@@ -614,7 +614,7 @@
             "format": "default",
             "name": "Confirmed",
             "type": "integer",
-            "description": "Confirmed cases so far."
+            "description": "Cases so far: confirmed, plus probable where reported."
           },
           {
             "format": "default",
@@ -657,7 +657,7 @@
             "format": "default",
             "name": "Confirmed",
             "type": "integer",
-            "description": "Confirmed cases so far."
+            "description": "Cases so far: confirmed, plus probable where reported."
           },
           {
             "format": "default",

@@ -9,8 +9,8 @@ Johns Hopkins University counted 6.9 million COVID-19 deaths and 677 million rec
 
 This dataset includes time series data tracking the number of people affected by COVID-19 worldwide, including:
 
-- confirmed tested cases of Coronavirus infection
-- the number of people who have reportedly died while sick with Coronavirus
+- cases of Coronavirus infection: confirmed ones, plus probable ones where a country or state reported them
+- the number of people who have reportedly died of or with Coronavirus, again including probable deaths where reported
 - the number of people who have reportedly recovered from it
 
 All counts are running totals up to each date, not new cases or deaths on that day. Johns Hopkins stopped collecting recoveries in August 2021 and put 0 for every country from 5 August; here those cells are empty. Earlier zeros can also mean "not reported": the United States, Sweden and Belgium, for example, show no recoveries on 4 August 2021 despite more than a million cases each. Canada has recoveries only as a national figure, so its provinces are always empty.
@@ -31,10 +31,11 @@ Many infections were never tested or recorded, more so from 2022 as countries cu
 
 Things to know before you plot daily changes:
 
-- **China, January 2023:** China's deaths jump by 60,000 on 15 January 2023, from 18,000 to 78,000. The day before, its health commission reported about 60,000 deaths in hospitals from the five weeks since 8 December. The world total jumps too. They did not happen in one day. They sit under the province "Unknown".
+- **China, January 2023:** China's deaths jump by 60,000 on 15 January 2023, from 18,000 to 78,000. Most of the 18,000 were in Hong Kong, which the file counts in China. The day before, its health commission reported about 60,000 deaths in hospitals from the five weeks since 8 December. The world total jumps too. They did not happen in one day. They sit under the province "Unknown".
 - **Weekly reports:** by early 2023 most countries reported about once a week or less, and some had stopped, so their totals stay flat for days or weeks and then step up. Use weekly or monthly changes rather than daily ones.
 - **Falls:** a running total can go down when a country corrects its count. That happens at least once for 117 of the 201 places in the country file. France, for example, removed about 350,000 cases on 20 May 2021.
-- **Not only countries:** the country file also lists two cruise ships (Diamond Princess and MS Zaandam) and the 2020 Summer and 2022 Winter Olympics. The US files have "Unassigned" and "Out of" rows for cases not tied to a county in that state.
+- **What a country total covers:** China includes Hong Kong and Macao, France, the United Kingdom, the Netherlands and Denmark include their overseas territories, and New Zealand includes the Cook Islands and Niue. The provinces file has them separately. Taiwan has its own row.
+- **Not only countries:** the country file also lists Antarctica, two cruise ships (Diamond Princess and MS Zaandam) and the 2020 Summer and 2022 Winter Olympics. The US files have "Unassigned" and "Out of" rows for cases not tied to a county in that state.
 
 Data is in CSV format. It is sourced from [this upstream repository](https://github.com/CSSEGISandData/COVID-19) built by the team at [Johns Hopkins University Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE), which gathered the figures from health agencies around the world. The repository is now archived.
 
