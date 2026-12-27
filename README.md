@@ -2,7 +2,7 @@
 
 # COVID-19 dataset
 
-Johns Hopkins University counted 6.9 million COVID-19 deaths and 677 million recorded cases worldwide by 9 March 2023, the last day before it stopped collecting. Running totals for each day of confirmed cases and deaths by country, and for the US by county, from January 2020 to March 2023, with recoveries until August 2021. COVID-19 is caused by the [SARS-CoV-2 coronavirus][sars2]; the World Health Organization declared it a pandemic on 11 March 2020.
+Johns Hopkins University counted 6.9 million COVID-19 deaths and 677 million recorded cases worldwide by 9 March 2023, the last day before it stopped collecting. Running totals for each day of cases and deaths by country, and for the US by county, from January 2020 to March 2023, with recoveries until August 2021. COVID-19 is caused by the [SARS-CoV-2 coronavirus][sars2]; the World Health Organization declared it a pandemic on 11 March 2020.
 
 [covid]: https://en.wikipedia.org/wiki/Coronavirus_disease_2019
 [sars2]: https://en.wikipedia.org/wiki/Severe_acute_respiratory_syndrome_coronavirus_2
@@ -34,7 +34,7 @@ Things to know before you plot daily changes:
 - **China, January 2023:** China's deaths jump by 60,000 on 15 January 2023, from 18,000 to 78,000. Most of the 18,000 were in Hong Kong, which the file counts in China. The day before, its health commission reported about 60,000 deaths in hospitals from the five weeks since 8 December. The world total jumps too. They did not happen in one day. They sit under the province "Unknown".
 - **Weekly reports:** by early 2023 most countries reported about once a week or less, and some had stopped, so their totals stay flat for days or weeks and then step up. Use weekly or monthly changes rather than daily ones.
 - **Falls:** a running total can go down when a country corrects its count. That happens at least once for 117 of the 201 places in the country file. France, for example, removed about 350,000 cases on 20 May 2021.
-- **What a country total covers:** China includes Hong Kong and Macao, France, the United Kingdom, the Netherlands and Denmark include their overseas territories, and New Zealand includes the Cook Islands and Niue. The provinces file has them separately. Taiwan has its own row.
+- **What a country total covers:** China includes Hong Kong and Macao, France, the United Kingdom, the Netherlands and Denmark include their overseas territories (the UK also the Channel Islands and the Isle of Man), and New Zealand includes the Cook Islands and Niue. The provinces file has them separately. Taiwan has its own row.
 - **Not only countries:** the country file also lists Antarctica, two cruise ships (Diamond Princess and MS Zaandam) and the 2020 Summer and 2022 Winter Olympics. The US files have "Unassigned" and "Out of" rows for cases not tied to a county in that state.
 
 Data is in CSV format. It is sourced from [this upstream repository](https://github.com/CSSEGISandData/COVID-19) built by the team at [Johns Hopkins University Center for Systems Science and Engineering](https://systems.jhu.edu/) (CSSE), which gathered the figures from health agencies around the world. The repository is now archived.

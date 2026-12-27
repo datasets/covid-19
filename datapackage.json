@@ -1,6 +1,6 @@
 {
   "collection": "coronavirus",
-  "description": "Johns Hopkins University counted 6.9 million COVID-19 deaths and 677 million recorded cases worldwide by 9 March 2023, the last day before it stopped collecting. Running totals for each day of confirmed cases and deaths by country, and for the US by county, from January 2020 to March 2023, with recoveries until August 2021.",
+  "description": "Johns Hopkins University counted 6.9 million COVID-19 deaths and 677 million recorded cases worldwide by 9 March 2023, the last day before it stopped collecting. Running totals for each day of cases and deaths by country, and for the US by county, from January 2020 to March 2023, with recoveries until August 2021.",
   "licenses": [
     {
       "name": "ODC-PDDL",
@@ -204,7 +204,7 @@
           ""
         ]
       },
-      "description": "Cases for eight countries, one column each, to 9 March 2023. China includes Hong Kong and Macao; France and the United Kingdom include their overseas territories."
+      "description": "Cases for eight countries, one column each, to 9 March 2023. China includes Hong Kong and Macao; France and the United Kingdom include their overseas territories (the UK also the Channel Islands and the Isle of Man)."
     },
     {
       "dialect": {
@@ -528,7 +528,7 @@
           ""
         ]
       },
-      "description": "Confirmed cases by US county and day, to 16 April 2022. An older edition, without later corrections, kept so that old links work; use the us-counties files instead."
+      "description": "Cases by US county and day, to 16 April 2022. An older edition, without later corrections, kept so that old links work; use the us-counties files instead."
     },
     {
       "dialect": {
@@ -675,7 +675,7 @@
             "format": "default",
             "name": "Increase rate",
             "type": "number",
-            "description": "Rise in confirmed cases since the day before, percent."
+            "description": "Rise in recorded cases since the day before, percent."
           }
         ],
         "missingValues": [
@@ -707,14 +707,14 @@
             "format": "default",
             "name": "Mortality rate",
             "type": "number",
-            "description": "Deaths so far as a percentage of confirmed cases so far. Not the risk of dying if infected, because many infections were never recorded."
+            "description": "Deaths so far as a percentage of recorded cases so far. Not the risk of dying if infected, because many infections were never recorded."
           }
         ],
         "missingValues": [
           ""
         ]
       },
-      "description": "Deaths as a share of confirmed cases, world, by day, to 9 March 2023."
+      "description": "Deaths as a share of recorded cases, world, by day, to 9 March 2023."
     }
   ],
   "sources": [
